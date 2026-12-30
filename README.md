@@ -4,6 +4,12 @@
 
 題庫放在這個 repo，跑一行指令就能產生刷題入口網頁（portal）：可以離線打開的單一 HTML 檔，或可以部署的資料夾。
 
+**直接使用**：<https://cyhkelvin.github.io/quizkit/>（AWS 原創模擬題，免安裝、免登入）
+
+| 首頁 | 題庫 | 作答 | 檢討 |
+| --- | --- | --- | --- |
+| ![首頁：題庫清單](assets/screenshots/home.png) | ![題庫頁：選擇練習模式](assets/screenshots/bank.png) | ![作答頁](assets/screenshots/quiz.png) | ![交卷後檢討錯題](assets/screenshots/result.png) |
+
 > 遇到問題先看 [FAQ.md](FAQ.md)。
 
 ## 功能
@@ -50,7 +56,7 @@ quizkit/
 │  ├─ aws/                    AWS 原創模擬題
 │  ├─ examples/               格式範例（sample.json、sample.csv）
 │  └─ private-*/              私有題庫（不進版控，見「加入私有題庫」）
-├─ assets/                    題目附圖（依題庫分資料夾）
+├─ assets/                    題目附圖（依題庫分資料夾）；screenshots/ 是 README 用的畫面
 ├─ schema/
 │  ├─ bank.schema.json        題庫格式規範
 │  └─ progress.schema.json    進度檔格式規範
@@ -282,6 +288,7 @@ npx quizkit serve dist/site/
 | 資料夾 | `--format folder` | GitHub Pages、內部網站；題庫多、圖片多時載入較快 |
 
 - 單一 HTML 會把題庫、圖片與程式都內嵌，不需要網路，檔案會隨題庫變大。例如 iPAS 全部 14 份題庫加 AWS 4 份，打包後約 3.2 MB。
+- 合併到 `main` 後，`.github/workflows/pages.yml` 會自動檢查題庫、產生資料夾版並發佈到 <https://cyhkelvin.github.io/quizkit/>。
 - 資料夾版要透過網頁伺服器開啟（`npx quizkit serve` 或 GitHub Pages），直接雙擊 `index.html` 會載入失敗。
 
 #### 加入私有題庫
@@ -369,6 +376,15 @@ HTML 裡只有題庫，進度存在打開它的瀏覽器（localStorage）。傳
 | --- | --- | --- |
 | 單一 HTML 檔（本機打開） | 該瀏覽器的 localStorage | 匯出／匯入 |
 | 資料夾版（GitHub Pages 等） | 該瀏覽器的 localStorage | 匯出／匯入 |
+
+#### 從單一 HTML 版搬到網站版
+
+[網站版](https://cyhkelvin.github.io/quizkit/)和本機打開的 `portal.html` 進度分開存。要接續原本的進度：
+
+1. 打開 `portal.html`，在右上角選單按「匯出進度」。
+2. 打開網站版，在右上角選單按「匯入進度」，選剛才的檔案，再按「合併」。
+
+網站版只有這個 repo 的公開題庫；進度檔裡其他題庫（例如私有題庫）的紀錄會略過，請保留原本的檔案。
 
 清除瀏覽資料會一併清掉進度，請定期匯出備份。
 
